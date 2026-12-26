@@ -1,17 +1,25 @@
 ---
 /**
  * SplitSection (OCP):
- * Reusable two-column responsive layout open for extension via named `info` and `media` slots.
+ * Reusable two-column responsive layout open for extension via named `info` and `media` slots
+ * and optional `className` utilities (such as `section-defer`).
  */
 interface Props {
+    /** Optional anchor identifier for in-page navigation. */
     id?: string
+    /** Renders the media column before the info column on desktop breakpoints. */
     reversed?: boolean
+    /** Stacks media slot children vertically instead of centering a single asset. */
     stackedMedia?: boolean
+    /** Optional additional section utility classes (e.g., `section-defer`). */
+    className?: string
 }
 
-const { id, reversed = false, stackedMedia = false } = Astro.props
-const sectionClass = reversed ? "section-split-reverse" : "section-split"
-const mediaClass = [
+const { id, reversed = false, stackedMedia = false, className = "" } = Astro.props
+const sectionClasses = [reversed ? "section-split-reverse" : "section-split", className]
+    .filter(Boolean)
+    .join(" ")
+const mediaClasses = [
     reversed ? "section-media-reverse" : "section-media",
     stackedMedia ? "flex-col items-stretch" : "",
 ]
@@ -19,24 +27,26 @@ const mediaClass = [
     .join(" ")
 ---
 
-<section id={id} class={sectionClass}>
-    {reversed ? (
-        <>
-            <div class={mediaClass}>
-                <slot name="media" />
-            </div>
-            <div class="section-info">
-                <slot name="info" />
-            </div>
-        </>
-    ) : (
-        <>
-            <div class="section-info">
-                <slot name="info" />
-            </div>
-            <div class={mediaClass}>
-                <slot name="media" />
-            </div>
-        </>
-    )}
+<section id={id} class={sectionClasses}>
+    {
+        reversed ? (
+            <>
+                <div class={mediaClasses}>
+                    <slot name="media" />
+                </div>
+                <div class="section-info">
+                    <slot name="info" />
+                </div>
+            </>
+        ) : (
+            <>
+                <div class="section-info">
+                    <slot name="info" />
+                </div>
+                <div class={mediaClasses}>
+                    <slot name="media" />
+                </div>
+            </>
+        )
+    }
 </section>

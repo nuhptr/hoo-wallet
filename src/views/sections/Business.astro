@@ -18,7 +18,7 @@ interface Props {
 const { content, features } = Astro.props
 ---
 
-<SplitSection id={content.id} stackedMedia>
+<SplitSection id={content.id} stackedMedia className="section-defer">
     <Fragment slot="info">
         <div class="flex flex-col items-start gap-5">
             <h2 class="heading-2">
@@ -30,9 +30,7 @@ const { content, features } = Astro.props
         </div>
     </Fragment>
 
-    <div slot="media" class="flex flex-col gap-6 w-full">
-        {features.map((feature) => (
-            <FeatureCard feature={feature} />
-        ))}
+    <div slot="media" class="flex w-full flex-col gap-6">
+        {features.map((featureItem) => <FeatureCard feature={featureItem} />)}
     </div>
 </SplitSection>

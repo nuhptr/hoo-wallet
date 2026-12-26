@@ -14,7 +14,8 @@ interface Props {
 const { content } = Astro.props
 ---
 
-<section class="flex-center flex-col sm:flex-row gap-10 my-6 sm:my-16 px-6 py-6 sm:px-16 sm:py-12 bg-black-gradient-alt rounded-card shadow-card">
+<section
+    class="flex-center my-6 flex-col gap-10 rounded-card px-6 py-6 shadow-card section-defer bg-black-gradient-alt sm:my-16 sm:flex-row sm:px-16 sm:py-12">
     <div class="flex flex-1 flex-col gap-5">
         <h2 class="heading-2">{content.heading}</h2>
         <p class="paragraph max-w-copy">{content.description}</p>

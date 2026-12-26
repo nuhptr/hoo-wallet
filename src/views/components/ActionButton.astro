@@ -14,12 +14,14 @@ const { label, href, spaced = false, className = "" } = Astro.props
 const classes = ["action-btn", spaced ? "mt-10" : "", className].filter(Boolean).join(" ")
 ---
 
-{href ? (
-    <a href={href} class={classes}>
-        {label}
-    </a>
-) : (
-    <button type="button" class={classes}>
-        {label}
-    </button>
-)}
+{
+    href ? (
+        <a href={href} class={classes}>
+            {label}
+        </a>
+    ) : (
+        <button type="button" class={classes}>
+            {label}
+        </button>
+    )
+}
