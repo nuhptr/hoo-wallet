@@ -4,30 +4,27 @@
  * Circular gradient-bordered call-to-action badge displayed in the Hero section.
  */
 interface Props {
-  /** Target anchor or URL when activated (defaults to `#features`). */
-  href?: string
+    /** Target anchor or URL when activated (defaults to `#features`). */
+    href?: string
 }
 
-const { href = '#features' } = Astro.props
+const { href = "#features" } = Astro.props
 ---
 
 <a href={href} class="get-started-badge" aria-label="Get Started">
-  <span class="flex-center flex-col gap-1 bg-primary w-full h-full rounded-full">
-    <span class="flex flex-row items-center justify-center gap-1.5">
-      <span class="font-sans font-medium text-lg leading-none text-gradient">
-        Get
-      </span>
-      <img
-        src="/icons/arrow-up.svg"
-        alt=""
-        aria-hidden="true"
-        width="23"
-        height="23"
-        class="w-5.75 h-5.75 object-contain"
-      />
+    <span class="flex-center size-full flex-col gap-1 rounded-full bg-primary">
+        <span class="flex flex-row items-center justify-center gap-1.5">
+            <span class="text-gradient font-sans text-lg leading-none font-medium">Get</span>
+            <img
+                src="/icons/arrow-up.svg"
+                alt=""
+                aria-hidden="true"
+                width="23"
+                height="23"
+                loading="eager"
+                class="size-5.75 object-contain"
+            />
+        </span>
+        <span class="text-gradient font-sans text-lg leading-none font-medium">Started</span>
     </span>
-    <span class="font-sans font-medium text-lg leading-none text-gradient">
-      Started
-    </span>
-  </span>
 </a>

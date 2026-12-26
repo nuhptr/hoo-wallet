@@ -17,8 +17,8 @@ interface Props {
 const { content, linkGroups, socials } = Astro.props
 ---
 
-<footer class="flex-center flex-col gap-8 padding-y">
-    <div class="flex flex-col md:flex-row items-start justify-center gap-10 w-full">
+<footer class="flex-center padding-y flex-col gap-8 section-defer">
+    <div class="flex w-full flex-col items-start justify-center gap-10 md:flex-row">
         <div class="flex flex-1 flex-col justify-start gap-4">
             <img
                 src={content.logo.src}
@@ -26,59 +26,66 @@ const { content, linkGroups, socials } = Astro.props
                 width={content.logo.width}
                 height={content.logo.height}
                 loading="lazy"
-                class="w-66.5 h-18 object-contain"
+                decoding="async"
+                class="h-18 w-66.5 object-contain"
             />
             <p class="paragraph max-w-tagline">{content.tagline}</p>
         </div>
 
-        <div class="flex-[1.5] w-full flex flex-row justify-between flex-wrap gap-6">
-            {linkGroups.map((group) => (
-                <div class="flex flex-col gap-4 min-w-37.5">
-                    <h3 class="font-sans font-medium text-lg leading-snug text-white">
-                        {group.title}
-                    </h3>
-                    <ul class="flex flex-col gap-4">
-                        {group.links.map((link) => (
-                            <li>
-                                <a
-                                    href={link.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="font-sans font-normal text-base leading-snug text-dim-white hover:text-secondary transition-colors duration-200">
-                                    {link.name}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            ))}
+        <div class="flex w-full flex-[1.5] flex-row flex-wrap justify-between gap-6">
+            {
+                linkGroups.map((linkGroup) => (
+                    <div class="flex min-w-37.5 flex-col gap-4">
+                        <h3 class="font-sans text-lg leading-snug font-medium text-white">
+                            {linkGroup.title}
+                        </h3>
+                        <ul class="flex flex-col gap-4">
+                            {linkGroup.links.map((footerLink) => (
+                                <li>
+                                    <a
+                                        href={footerLink.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="font-sans text-base leading-snug font-normal text-dim-white transition-colors duration-200 hover:text-secondary">
+                                        {footerLink.name}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
         </div>
     </div>
 
-    <div class="w-full flex flex-col md:flex-row justify-between items-center gap-6 pt-6 border-t border-border-subtle">
-        <p class="font-sans font-normal text-lg leading-snug text-white text-center md:text-left">
+    <div
+        class="flex w-full flex-col items-center justify-between gap-6 border-t border-border-subtle pt-6 md:flex-row">
+        <p class="text-center font-sans text-lg leading-snug font-normal text-white md:text-left">
             {content.copyright}
         </p>
 
         <div class="flex flex-row items-center gap-6">
-            {socials.map((social) => (
-                <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    class="inline-flex p-1 rounded transition-transform duration-200 hover:-translate-y-0.5">
-                    <img
-                        src={social.icon}
-                        alt=""
-                        aria-hidden="true"
-                        width="21"
-                        height="21"
-                        loading="lazy"
-                        class="w-5.25 h-5.25 object-contain"
-                    />
-                </a>
-            ))}
+            {
+                socials.map((socialLink) => (
+                    <a
+                        href={socialLink.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={socialLink.label}
+                        class="inline-flex rounded p-1 transition-transform duration-200 hover:-translate-y-0.5">
+                        <img
+                            src={socialLink.icon}
+                            alt=""
+                            aria-hidden="true"
+                            width="21"
+                            height="21"
+                            loading="lazy"
+                            decoding="async"
+                            class="size-5.25 object-contain"
+                        />
+                    </a>
+                ))
+            }
         </div>
     </div>
 </footer>

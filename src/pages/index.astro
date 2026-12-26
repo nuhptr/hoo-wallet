@@ -11,45 +11,45 @@ import Stats from "@views/sections/Stats.astro"
 import Testimonials from "@views/sections/Testimonials.astro"
 
 import BaseLayout from "@views/layouts/BaseLayout.astro"
-import { createLandingViewModel } from "@viewmodels/landing.viewmodel"
+import { createLandingPresenter } from "@presenters/landing.presenter"
 
 /**
  * @file Landing page route entrypoint (`/`).
- * Instantiates {@link LandingViewModel} and binds each prop slice to its Astro View section.
+ * Instantiates {@link LandingPresenter} and binds each presentation slice to its passive Astro View.
  */
-const vm = createLandingViewModel()
+const landingPresenter = createLandingPresenter()
 ---
 
-<BaseLayout meta={vm.meta}>
+<BaseLayout meta={landingPresenter.meta}>
     <div class="flex-center padding-x bg-primary">
         <div class="box-width">
-            <Navbar {...vm.navbar} />
+            <Navbar {...landingPresenter.navbar} />
         </div>
     </div>
 
     <main>
         <div class="flex-start bg-primary">
             <div class="box-width">
-                <Hero content={vm.hero} />
+                <Hero content={landingPresenter.hero} />
             </div>
         </div>
 
         <div class="flex-start padding-x bg-primary">
             <div class="box-width">
-                <Stats items={vm.stats} />
-                <Business {...vm.business} />
-                <Billing content={vm.billing} />
-                <CardDeal content={vm.cardDeal} />
-                <Testimonials {...vm.testimonials} />
-                <Clients clients={vm.clients} />
-                <CallToAction content={vm.cta} />
+                <Stats items={landingPresenter.stats} />
+                <Business {...landingPresenter.business} />
+                <Billing content={landingPresenter.billing} />
+                <CardDeal content={landingPresenter.cardDeal} />
+                <Testimonials {...landingPresenter.testimonials} />
+                <Clients clients={landingPresenter.clients} />
+                <CallToAction content={landingPresenter.callToAction} />
             </div>
         </div>
     </main>
 
     <div class="flex-start padding-x bg-primary">
         <div class="box-width">
-            <Footer {...vm.footer} />
+            <Footer {...landingPresenter.footer} />
         </div>
     </div>
 </BaseLayout>

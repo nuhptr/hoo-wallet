@@ -6,11 +6,11 @@
 @layer components {
     /* Typography */
     .heading-2 {
-        @apply flex flex-col gap-2 font-sans font-semibold text-heading-mobile xs:text-heading-desktop leading-none text-white w-full;
+        @apply flex w-full flex-col gap-2 font-sans text-heading-mobile leading-none font-semibold text-white xs:text-heading-desktop;
     }
 
     .paragraph {
-        @apply font-sans font-normal text-dim-white text-lg leading-relaxed;
+        @apply font-sans text-lg leading-relaxed font-normal text-dim-white;
     }
 
     /* Layout */
@@ -35,11 +35,11 @@
     }
 
     .section-split {
-        @apply flex flex-col md:flex-row md:items-center py-6 sm:py-16;
+        @apply flex flex-col py-6 sm:py-16 md:flex-row md:items-center;
     }
 
     .section-split-reverse {
-        @apply flex flex-col-reverse md:flex-row md:items-center py-6 sm:py-16;
+        @apply flex flex-col-reverse py-6 sm:py-16 md:flex-row md:items-center;
     }
 
     .section-info {
@@ -47,25 +47,25 @@
     }
 
     .section-media {
-        @apply relative flex flex-1 items-center justify-center mt-10 ml-0 md:mt-0 md:ml-10;
+        @apply relative mt-10 ml-0 flex flex-1 items-center justify-center md:mt-0 md:ml-10;
     }
 
     .section-media-reverse {
-        @apply relative flex flex-1 items-center justify-center mt-10 ml-0 md:mt-0 md:mr-10;
+        @apply relative mt-10 ml-0 flex flex-1 items-center justify-center md:mt-0 md:mr-10;
     }
 
     /* Buttons */
     .action-btn {
-        @apply inline-flex items-center justify-center py-4 px-6 rounded-btn font-sans font-medium text-lg text-primary bg-blue-gradient transition duration-200 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer;
+        @apply inline-flex cursor-pointer items-center justify-center rounded-btn px-6 py-4 font-sans text-lg font-medium text-primary transition duration-200 bg-blue-gradient hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0;
     }
 
     .get-started-badge {
-        @apply inline-flex items-center justify-center w-35 h-35 p-0.5 rounded-full bg-blue-gradient transition-transform duration-200 hover:scale-105 cursor-pointer;
+        @apply inline-flex size-35 cursor-pointer items-center justify-center rounded-full p-0.5 transition-transform duration-200 bg-blue-gradient hover:scale-105;
     }
 
     /* Cards */
     .feature-card {
-        @apply flex flex-row items-center gap-3 p-6 rounded-card transition duration-200;
+        @apply flex flex-row items-center gap-3 rounded-card p-6 transition duration-200;
     }
 
     .feature-card:hover {
@@ -74,7 +74,7 @@
     }
 
     .feedback-card {
-        @apply flex flex-col justify-between gap-10 flex-1 basis-75 max-w-card px-10 py-12 rounded-card bg-transparent transition duration-200;
+        @apply flex max-w-card flex-1 basis-75 flex-col justify-between gap-10 rounded-card bg-transparent px-10 py-12 transition duration-200;
     }
 
     .feedback-card:hover {

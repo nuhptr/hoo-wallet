@@ -1,7 +1,7 @@
 /**
- * @file Visual effects stylesheet.
- * Registers custom Tailwind v4 `@utility` background gradients, `.text-gradient`,
- * and decorative `.ambient-glow` radial blur backdrops.
+ * @file Visual effects and rendering optimization stylesheet.
+ * Registers custom Tailwind v4 `@utility` background gradients, `section-defer`
+ * content-visibility optimization, `.text-gradient`, and `.ambient-glow` backdrops.
  */
 @utility bg-blue-gradient {
     background: var(--gradient-blue);
@@ -19,6 +19,11 @@
     background: var(--gradient-discount);
 }
 
+@utility section-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+}
+
 @layer components {
     .text-gradient {
         background: var(--gradient-text);
@@ -29,7 +34,7 @@
     }
 
     .ambient-glow {
-        @apply absolute pointer-events-none select-none;
+        @apply pointer-events-none absolute select-none;
     }
 
     .ambient-glow--pink {
